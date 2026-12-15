@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ling · Réussir tout simplement</title>
+<meta name="description" content="Dans un monde où la discipline devient la chose la plus chère, Ling vous remet dans la course. Une application bnk+.">
+<meta name="theme-color" content="#050E20">
+<link rel="icon" href="a/embleme.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/montserrat/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces/index.css">
+<style>
+:root{
+  --ink:#050E20;--ink2:#0A1A3A;--ink3:#12285a;
+  --g1:#F8DC91;--g2:#EDBB5A;--g3:#DFA23C;--g4:#9A6F08;
+  --cream:#FAEBD6;--paper:#F7F4EE;--text:#14213D;
+  --gold:linear-gradient(180deg,#F8DC91 0%,#EDBB5A 55%,#DFA23C 100%);
+  --serif:'Fraunces Variable','Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Montserrat Variable','Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#fff;font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--g2);font-weight:600}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.01em}
+.gold{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.big{font-family:var(--serif);font-weight:300;font-size:clamp(2.1rem,5.4vw,4.1rem);line-height:1.08;letter-spacing:-.02em}
+h2.big em{font-style:italic}
+p.lead{font-size:clamp(1.02rem,1.5vw,1.2rem);color:#c9d2e6;max-width:34em;font-weight:300}
+section{position:relative}
+.pad{padding:clamp(5rem,12vw,10rem) 0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,44px);transition:background .4s,backdrop-filter .4s}
+nav.solid{background:rgba(5,14,32,.72);backdrop-filter:blur(14px)}
+nav img{height:34px}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.7em;border-radius:99px;font-weight:700;font-size:.92rem;letter-spacing:.02em;background:var(--gold);color:var(--ink);box-shadow:0 10px 40px -10px rgba(237,187,90,.6);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px -8px rgba(237,187,90,.8)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sheen 4.5s infinite}
+@keyframes sheen{0%,60%{left:-60%}100%{left:140%}}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(248,220,145,.45);box-shadow:none}
+.btn.ghost::after{display:none}
+nav .btn{padding:.6em 1.2em;font-size:.8rem}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 80% at 70% 110%,#16306b 0%,transparent 60%),var(--ink)}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding-top:90px}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,4.8vw,3.9rem);line-height:1.1;letter-spacing:-.02em}
+.hero h1 .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(14px);animation:wd 1.1s forwards;animation-delay:calc(var(--i)*.09s + .3s)}
+@keyframes wd{to{opacity:1;filter:none;transform:none}}
+.hero .spark{display:block;margin-top:.35em;font-style:italic;font-size:1.12em;opacity:0;animation:wd 1.6s 3.1s forwards}
+.hero .sub{margin-top:2rem;opacity:0;animation:wd 1.2s 4.2s forwards}
+.hero .cta{margin-top:2.2rem;display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:wd 1.2s 4.6s forwards}
+.hero .tag{margin-bottom:1.6rem;opacity:0;animation:wd 1s .1s forwards;display:inline-flex;align-items:center;gap:10px}
+.hero .tag i{width:34px;height:1px;background:var(--g2)}
+.road{position:relative;opacity:0;animation:wd 2s 3.4s forwards}
+.road svg{width:100%;height:auto;overflow:visible;-webkit-mask-image:radial-gradient(ellipse 62% 60% at 52% 46%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 52% 46%,#000 45%,transparent 100%)}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;font-size:.65rem;letter-spacing:.3em;color:#8ea0c8;text-transform:uppercase;opacity:0;animation:wd 1s 5.4s forwards}
+.scroll::after{content:"";display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--g2),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.glow-walk{animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.65}}
+.walker{animation:walk 9s ease-in-out infinite alternate}
+@keyframes walk{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-92px) scale(.82)}}
+
+/* CONSTAT */
+.constat{background:linear-gradient(var(--ink),#07142e 60%,var(--ink));overflow:hidden}
+.constat .stage{position:relative;min-height:84vh;display:grid;place-items:center;text-align:center}
+.drift{position:absolute;inset:0;pointer-events:none}
+.drift span{position:absolute;font-family:var(--serif);font-style:italic;font-weight:300;color:#6f81ad;opacity:.55;white-space:nowrap;transition:transform 2.6s cubic-bezier(.2,.7,.2,1),opacity 2.6s,filter 2.6s}
+.drift.go span{transform:translate(var(--x),var(--y));opacity:0;filter:blur(8px)}
+.constat .core{position:relative;z-index:2;max-width:22em;margin:auto}
+.constat .core .l2{display:block;margin-top:.5em;color:#8ea0c8}
+
+/* LUEUR / sticky story */
+.story{background:var(--ink)}
+.story .head{text-align:center;padding-bottom:4rem}
+.story .head p.lead{margin:1.4rem auto 0}
+.sticky-grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:start}
+.sticky-col{position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.steps{padding:12vh 0 30vh}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .6s}
+.step.on{opacity:1}
+.step .n{font-family:var(--serif);font-size:4.6rem;line-height:1;font-weight:200}
+.step h3{font-family:var(--serif);font-weight:300;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.15;margin:.5rem 0 1rem}
+.step p{color:#b9c4de;font-weight:300;max-width:26em}
+
+/* phone */
+.phone{position:relative;width:min(300px,64vw);aspect-ratio:9/18.6;border-radius:42px;padding:9px;background:linear-gradient(145deg,#27396b,#0b1530 40%,#27396b);box-shadow:0 50px 120px -30px rgba(0,0,0,.85),0 0 0 1px rgba(248,220,145,.25),0 0 90px -10px rgba(237,187,90,.18)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--paper)}
+.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .7s,transform 1.2s;transform:scale(1.04)}
+.phone .scr img.on{opacity:1;transform:none}
+.phone .veil{position:absolute;left:0;right:0;bottom:0;height:34%;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);background:linear-gradient(transparent,rgba(5,14,32,.55));display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--g1);z-index:3}
+.phone .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34%;height:20px;border-radius:99px;background:#050E20;z-index:4}
+.phone.dark .scr{background:#07142e}
+.float{animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+
+/* A LA CARTE */
+.carte{background:var(--cream);color:var(--text);overflow:hidden}
+.carte .eyebrow{color:var(--g4)}
+.carte p.lead{color:#4a5675}
+.carte .grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.dial{margin-top:2.4rem}
+.dial .ends{display:flex;justify-content:space-between;font-weight:600;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;background:linear-gradient(90deg,#e8d8b5 var(--p,30%),#d3c3a0 var(--p,30%));outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 6px 18px rgba(154,111,8,.5);cursor:grab}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#EDBB5A;border:4px solid #fff;cursor:grab}
+.pcard{background:#fff;border-radius:26px;padding:26px;box-shadow:0 40px 80px -30px rgba(20,33,61,.35);border:1px solid #eadfc7}
+.pcard .t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1rem}
+.pcard .t b{font-family:var(--serif);font-weight:400;font-size:1.5rem}
+.pcard .lvl{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--g4);background:#f6eacb;padding:.4em 1em;border-radius:99px}
+.rule{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #f0e6d0;transition:opacity .5s}
+.rule .ic{width:38px;height:38px;border-radius:12px;background:#f6eacb;display:grid;place-items:center;flex:none;font-size:1.05rem;transition:background .5s}
+.rule small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#8a7a52;font-weight:600}
+.rule span{font-size:.95rem;font-weight:500;transition:opacity .25s}
+.rule.off{opacity:.3}
+.rule.off .ic{background:#eee}
+.meter{height:8px;border-radius:99px;background:#f0e6d0;margin-top:1rem;overflow:hidden}
+.meter i{display:block;height:100%;width:var(--p,30%);background:var(--gold);border-radius:99px;transition:width .4s}
+.carte .note{margin-top:1.2rem;font-size:.85rem;color:#6a7694;font-style:italic;font-family:var(--serif)}
+
+/* GROUPE */
+.groupe{background:radial-gradient(80% 60% at 20% 20%,#152f6b 0%,transparent 60%),var(--ink)}
+.groupe .grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:5vw;align-items:center}
+.chips{position:relative;display:grid;place-items:center;min-height:620px}
+.chip{position:absolute;display:flex;gap:10px;align-items:center;padding:8px 18px 8px 8px;border-radius:99px;background:rgba(10,26,58,.78);backdrop-filter:blur(12px);border:1px solid rgba(248,220,145,.28);font-size:.78rem;box-shadow:0 18px 50px -14px rgba(0,0,0,.7);animation:fl 6s ease-in-out infinite}
+.chip svg{width:40px;height:40px;border-radius:50%}
+.chip b{display:block;font-weight:600}
+.chip small{color:var(--g2);font-size:.68rem}
+.chip.late small{color:#ff9b8a}
+.duo{display:flex;gap:2.2rem;margin-top:2.4rem;flex-wrap:wrap}
+.duo div{border-left:1px solid rgba(248,220,145,.4);padding-left:1rem}
+.duo b{font-family:var(--serif);font-weight:400;font-size:1.25rem;display:block;color:var(--g1)}
+.duo span{font-size:.88rem;color:#9fb0d4}
+
+/* OUTILS */
+.outils{background:var(--ink);overflow:hidden}
+.outils .head{text-align:center;margin-bottom:3.4rem}
+.outils .head p{margin:1.2rem auto 0}
+.rail{display:flex;gap:18px;width:max-content;animation:rail 60s linear infinite;padding:6px 0}
+.rail:hover{animation-play-state:paused}
+.rail.r2{animation-direction:reverse;animation-duration:70s;margin-top:18px}
+@keyframes rail{to{transform:translateX(-50%)}}
+.tool{width:250px;flex:none;padding:22px;border-radius:22px;background:linear-gradient(160deg,rgba(18,40,90,.7),rgba(10,26,58,.7));border:1px solid rgba(248,220,145,.18);transition:transform .4s,border-color .4s}
+.tool:hover{transform:translateY(-6px);border-color:var(--g2)}
+.tool .k{font-size:.62rem;letter-spacing:.22em;color:var(--g2);font-weight:700}
+.tool b{display:block;font-family:var(--serif);font-weight:400;font-size:1.45rem;margin:.35rem 0 .3rem}
+.tool span{font-size:.85rem;color:#a9b7d8;font-weight:300}
+.tool.star{background:var(--gold);color:var(--ink);border:0}
+.tool.star .k,.tool.star span{color:#4a3607}
+.outils .more{text-align:center;margin-top:2.6rem;color:#8ea0c8;font-family:var(--serif);font-style:italic;font-size:1.1rem}
+
+/* DEMO */
+.demo{background:linear-gradient(var(--ink),#08183a)}
+.demo .grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.dphone .scr{background:var(--paper);color:var(--text);padding:46px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.dphone small.t{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#8a7a52;font-weight:700}
+.dphone h4{font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.1}
+.ringbox{position:relative;width:150px;height:150px;margin:8px auto 0}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ringbox .c b{font-family:var(--serif);font-size:2.3rem;font-weight:400;line-height:1}
+.ringbox .c span{font-size:.6rem;letter-spacing:.18em;color:#8a7a52;text-transform:uppercase;font-weight:700}
+.tap{align-self:center;width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:2.4rem;color:#fff;font-weight:300;box-shadow:0 14px 30px -8px rgba(154,111,8,.6);transition:transform .15s}
+.tap.p{transform:scale(.88)}
+.status{display:flex;justify-content:space-between;background:#fff;border-radius:14px;padding:10px 14px;font-size:.72rem;font-weight:600;border:1px solid #eadfc7}
+.status em{font-style:normal;color:#1B7F5A}
+.status em.late{color:#C03447}
+.caption{min-height:7.5em}
+.caption h3{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;margin-bottom:.6rem}
+.dots{display:flex;gap:8px;margin-top:1.6rem}
+.dots i{width:34px;height:3px;border-radius:2px;background:#2a3d6e;overflow:hidden;position:relative}
+.dots i.on::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:fillb var(--dur,3.4s) linear forwards}
+@keyframes fillb{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* CAST */
+.cast{background:#07142e;text-align:center;overflow:hidden}
+.cast .faces{display:flex;justify-content:center;gap:clamp(8px,2vw,26px);margin:3rem 0 2.4rem;flex-wrap:wrap}
+.cast .faces svg{width:clamp(78px,12vw,128px);height:auto;border-radius:50%;box-shadow:0 20px 50px -18px rgba(0,0,0,.8);transition:transform .5s}
+.cast .faces svg:hover{transform:translateY(-10px) scale(1.06)}
+
+/* ATTENTE / FIN */
+.fin{background:radial-gradient(90% 70% at 50% 100%,#1b3a85 0%,transparent 65%),var(--ink);text-align:center;overflow:hidden}
+.fin .clock{font-family:var(--serif);font-weight:200;font-size:clamp(4rem,14vw,9rem);line-height:1;letter-spacing:-.03em;margin:1.4rem 0 .6rem;font-variant-numeric:tabular-nums}
+.fin p.lead{margin:1.2rem auto}
+.fin .big{margin-top:5rem}
+.fin .cta{margin-top:2.6rem;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.fin .pledge{margin:3rem auto 0;max-width:30em;color:#8ea0c8;font-family:var(--serif);font-style:italic;font-weight:300;font-size:1.1rem}
+
+/* FOOT */
+footer{background:var(--ink);padding:4rem 0 3rem;border-top:1px solid rgba(248,220,145,.15)}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+footer .bnk{border-radius:22px;overflow:hidden;border:1px solid rgba(248,220,145,.25);max-width:420px}
+footer small{display:block;margin-top:2.4rem;color:#6f81ad;font-size:.75rem;grid-column:1/-1}
+
+@media(max-width:860px){
+  .hero .wrap,.carte .grid,.groupe .grid,.demo .grid,footer .wrap{grid-template-columns:1fr}
+  .road{max-width:420px;margin:0 auto}
+  .sticky-grid{grid-template-columns:1fr}
+  .sticky-col{position:sticky;top:0;height:62svh;z-index:5;background:linear-gradient(var(--ink) 80%,transparent)}
+  .sticky-col .phone{width:min(210px,52vw)}
+  .steps{padding:4vh 0 20vh}.step{min-height:60vh}
+  .chips{min-height:auto;padding-bottom:2rem}.chip{display:none}
+  .groupe .phone{margin:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <img src="a/ling-h.svg" alt="Ling — Réussir tout simplement" style="height:38px">
+  <a class="btn" data-cta href="#fin">Rejoindre Ling</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <canvas id="dust"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="tag eyebrow"><i></i>Une application bnk+</div>
+      <h1 id="h1"></h1>
+      <p class="sub lead">Ling vous remet dans la course. Pour de bon.</p>
+      <div class="cta"><a class="btn" data-cta href="#fin">Entrer dans la lumière →</a><a class="btn ghost" href="#story">Voir comment</a></div>
+    </div>
+    <div class="road" aria-hidden="true">
+      <svg viewBox="0 0 400 520">
+        <defs>
+          <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF3C9"/><stop offset=".25" stop-color="#F8DC91" stop-opacity=".9"/><stop offset="1" stop-color="#EDBB5A" stop-opacity="0"/></radialGradient>
+          <linearGradient id="path" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F8DC91" stop-opacity=".0"/><stop offset=".5" stop-color="#EDBB5A" stop-opacity=".5"/><stop offset="1" stop-color="#FFF3C9"/></linearGradient>
+          <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16306b"/><stop offset="1" stop-color="#050E20"/></linearGradient>
+        </defs>
+        <circle class="glow-walk" cx="220" cy="120" r="170" fill="url(#sun)"/>
+        <circle cx="220" cy="120" r="26" fill="#FFF3C9"/>
+        <path d="M0 330 Q120 250 230 290 T400 270 V520 H0Z" fill="url(#hill)" opacity=".9"/>
+        <path d="M0 400 Q150 330 260 370 T400 350 V520 H0Z" fill="#071634"/>
+        <path d="M150 520 C 170 440, 300 440, 250 380 S 215 290, 222 238" fill="none" stroke="url(#path)" stroke-width="26" stroke-linecap="round" opacity=".9"/>
+        <g class="walker" transform="translate(0,0)">
+          <g transform="translate(160 430)">
+            <ellipse cx="6" cy="62" rx="26" ry="5" fill="#000" opacity=".35"/>
+            <circle cx="6" cy="-6" r="9" fill="#0A1A3A"/>
+            <path d="M-6 4 Q6 -2 18 4 L22 38 H-10Z" fill="#0A1A3A"/>
+            <path d="M-8 38 L-2 62 M20 38 L14 62" stroke="#0A1A3A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M-6 4 Q6 -2 18 4" stroke="#F8DC91" stroke-width="2" fill="none" opacity=".9"/>
+            <circle cx="6" cy="-6" r="9" fill="none" stroke="#F8DC91" stroke-width="1.6" opacity=".85"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll">Défiler</div>
+</header>
+
+<!-- CONSTAT -->
+<section class="constat pad" id="constat">
+  <div class="wrap">
+    <div class="stage">
+      <div class="drift" id="drift"></div>
+      <div class="core rv">
+        <p class="eyebrow" style="margin-bottom:1.6rem">Le constat</p>
+        <h2 class="big">Tout est fait pour vous <em class="gold">distraire.</em><span class="l2">Presque rien pour vous tenir.</span></h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story pad" id="story" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="head rv">
+      <img src="a/embleme.svg" alt="" style="width:92px;margin:0 auto 1.6rem">
+      <p class="eyebrow">Et puis, il y a Ling</p>
+      <h2 class="big" style="margin-top:1rem">Suivre ses objectifs<br>n'a jamais été <em class="gold">aussi simple.</em></h2>
+      <p class="lead">Ling ne se contente pas de noter ce que vous faites. Il sait où vous en êtes, ce qu'il reste, et comment y arriver.</p>
+    </div>
+    <div class="sticky-grid">
+      <div class="sticky-col">
+        <div class="phone float" id="sphone">
+          <div class="notch"></div>
+          <div class="scr">
+            <img class="on" src="a/mesling.jpg" alt="Mes Ling">
+            <img src="a/compteur.jpg" alt="Un compteur">
+            <img src="a/execution.jpg" alt="Calendrier d'exécution">
+            <img src="a/rapports.jpg" alt="Statistiques">
+            <div class="veil">… et bien plus</div>
+          </div>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step on" data-i="0"><div class="n gold">01</div><h3>Un engagement,<br>pas une case à cocher.</h3><p>Chaque Ling est une promesse : un objectif, un rythme, une échéance. Elle vit dans votre quotidien, jamais dans un tiroir.</p></div>
+        <div class="step" data-i="1"><div class="n gold">02</div><h3>Votre rythme.<br>Jamais un jugement.</h3><p>« En avance », « en retard », l'écart exact, sans reproche. Vous savez ce qui reste à faire, et ce qui suffit pour revenir.</p></div>
+        <div class="step" data-i="2"><div class="n gold">03</div><h3>Ce qui a été fait<br>reste vrai.</h3><p>À l'heure, en retard, manqué : chaque jour garde sa trace. Un geste, une date, éventuellement une preuve.</p></div>
+        <div class="step" data-i="3"><div class="n gold">04</div><h3>Le bilan qui<br>vous attend le soir.</h3><p>Combien, quand, où : la semaine se lit d'un coup d'œil. Et un coach discret vous dit la seule chose utile.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A LA CARTE -->
+<section class="carte pad" id="carte">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow rv">À la carte</p>
+      <h2 class="big rv" style="margin-top:1rem">Les moins rigoureux<br>y trouvent <em>leur compte.</em><br>Les rigoureux, <em>le leur.</em></h2>
+      <p class="lead rv" style="margin-top:1.6rem">Ling ne vous impose pas sa façon de faire. Vous réglez le niveau d'exigence, Ling s'y tient, pour vous.</p>
+      <div class="dial rv">
+        <div class="ends"><span>Souple</span><span>Rigoureux</span></div>
+        <input type="range" id="dial" min="0" max="100" value="22" aria-label="Niveau d'exigence">
+        <p class="note" id="dnote"></p>
+      </div>
+    </div>
+    <div class="pcard rv" id="pcard">
+      <div class="t"><b>Ma Ling</b><span class="lvl" id="lvl">Souple</span></div>
+      <div class="rule" data-r="0"><div class="ic">◔</div><div><small>Quand ?</small><span></span></div></div>
+      <div class="rule" data-r="1"><div class="ic">✓</div><div><small>Preuve</small><span></span></div></div>
+      <div class="rule" data-r="2"><div class="ic">⏱</div><div><small>Retard</small><span></span></div></div>
+      <div class="rule" data-r="3"><div class="ic">◎</div><div><small>Rappel</small><span></span></div></div>
+      <div class="meter"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- GROUPE -->
+<section class="groupe pad" id="groupe">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow rv">Seul. Ou ensemble.</p>
+      <h2 class="big rv" style="margin-top:1rem">En privé, c'est <em class="gold">votre secret.</em><br>En groupe, c'est <em class="gold">votre force.</em></h2>
+      <p class="lead rv" style="margin-top:1.6rem">Une équipe, une famille, un club, un cercle d'amis. Chacun voit où le groupe en est, et où il en est lui-même. Sans pression inutile, avec ce qu'il faut d'élan.</p>
+      <div class="duo rv">
+        <div><b>Un objectif commun</b><span>chacun apporte sa part</span></div>
+        <div><b>Un rythme partagé</b><span>on avance ensemble</span></div>
+      </div>
+      <div style="margin-top:2.4rem" class="rv"><a class="btn ghost" data-cta href="#fin">Créer mon premier groupe</a></div>
+    </div>
+    <div class="chips">
+      <div class="phone dark float"><div class="notch"></div><div class="scr"><img class="on" src="a/groupe.jpg" alt="Suivi de groupe"><div class="veil">Votre équipe, en un regard</div></div></div>
+      <div class="chip" style="top:7%;left:-4%;animation-delay:-1s"><span id="av1"></span><div><b>Aïcha</b><small>En avance · 92 %</small></div></div>
+      <div class="chip late" style="top:40%;right:-6%;animation-delay:-3s"><span id="av2"></span><div><b>Jean</b><small>Un petit retard · on l'aide</small></div></div>
+      <div class="chip" style="bottom:10%;left:-8%;animation-delay:-2s"><span id="av3"></span><div><b>Sarah</b><small>Objectif atteint</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTILS -->
+<section class="outils pad" id="outils">
+  <div class="wrap head rv">
+    <p class="eyebrow">Et en bonus</p>
+    <h2 class="big" style="margin-top:1rem">Une boîte à outils <em class="gold">qui pense avec vous.</em></h2>
+    <p class="lead">Douze façons de suivre, chacune pensée pour son geste : faire, compter, chronométrer, cocher, additionner, planifier.</p>
+  </div>
+  <div class="rail" id="rail1"></div>
+  <div class="rail r2" id="rail2"></div>
+  <p class="more rv">Vous les découvrirez en les utilisant.</p>
+</section>
+
+<!-- DEMO -->
+<section class="demo pad" id="demo">
+  <div class="wrap grid">
+    <div class="dphone-wrap" style="display:grid;place-items:center">
+      <div class="phone dphone float"><div class="notch"></div>
+        <div class="scr">
+          <small class="t">Aujourd'hui · Ling</small>
+          <h4>Pompes · séries</h4>
+          <div class="ringbox">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#eadfc7" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#gd)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)"/><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8DC91"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs></svg>
+            <div class="c"><div><b id="dv">0</b><br><span id="dp">0 / 300</span></div></div>
+          </div>
+          <div class="tap" id="tap">+</div>
+          <div class="status"><span>Rythme</span><em id="dst">Au départ</em></div>
+          <div class="status"><span>Écart au jour</span><em id="dgap">—</em></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow rv">En vrai</p>
+      <h2 class="big rv" style="margin:1rem 0 2rem">Un geste.<br><em class="gold">Et vous savez.</em></h2>
+      <div class="caption" id="cap"><h3></h3><p class="lead"></p></div>
+      <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAST -->
+<section class="cast pad" id="cast">
+  <div class="wrap">
+    <p class="eyebrow rv">Ils s'y sont mis</p>
+    <h2 class="big rv" style="margin-top:1rem">Des gens comme vous.<br><em class="gold">Avec les mêmes distractions.</em></h2>
+    <div class="faces" id="faces"></div>
+    <p class="lead rv" style="margin:auto">Sportifs du dimanche, étudiants, entrepreneurs, parents, bénévoles. Ce qui les réunit : ils ont choisi de se tenir.</p>
+  </div>
+</section>
+
+<!-- FIN -->
+<section class="fin pad" id="fin">
+  <div class="wrap">
+    <p class="eyebrow rv">Le temps passe</p>
+    <div class="clock rv gold" id="clock">00:00</div>
+    <p class="lead rv">C'est le temps que vous avez passé ici. Pendant ce temps, quelque chose a déjà essayé de vous distraire. Demain aussi, et après-demain.</p>
+    <h2 class="big rv">La distraction n'attend pas.<br><em class="gold">Votre engagement non plus.</em></h2>
+    <p class="lead rv" style="margin-top:1.4rem">Ceux qui réussissent ne sont pas plus motivés que vous. Ils ont simplement fait le premier pas, et quelque chose pour les tenir.</p>
+    <div class="cta rv">
+      <a class="btn" id="cta-main" data-cta href="#">Créer mon compte Ling →</a>
+      <a class="btn ghost" href="#story">Revoir la lumière</a>
+    </div>
+    <p class="pledge rv">« Réussir tout simplement. » Le premier pas prend moins d'une minute.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="bnk"><img src="a/bnk.jpg" alt="bnk+ · Poussons l'imagination un peu plus loin…"></div>
+    <div>
+      <img src="a/ling-s.svg" alt="Ling" style="width:150px;margin-bottom:1rem">
+      <p style="color:#9fb0d4;font-weight:300;max-width:24em">Ling est une application bnk+. Elle va plus loin que ce qu'on avait imaginé du suivi d'engagement.</p>
+    </div>
+    <small>© Ling · bnk+ · Tous droits réservés.</small>
+  </div>
+</footer>
+
+<script>
+/* ==== RÉGLAGE : adresse d'inscription à l'application Ling ==== */
+const APP_URL = '#';   // ← remplacer par l'adresse de l'app (ex. https://votre-app.vercel.app)
+document.querySelectorAll('[data-cta]').forEach(a=>{ if(a.id==='cta-main'||a.closest('nav')){ a.addEventListener('click',e=>{ if(APP_URL!=='#'){e.preventDefault();location.href=APP_URL} }) } });
+if(APP_URL!=='#') document.getElementById('cta-main').href=APP_URL;
+
+/* nav */
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+
+/* hero title */
+const h1=document.getElementById('h1');
+const words="Dans un monde où la discipline devient la chose la plus chère…".split(' ');
+h1.innerHTML=words.map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ')+'<span class="spark gold">il reste une lueur.</span>';
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.setProperty('--d',(i%3)*.12+'s');io.observe(el)});
+
+/* poussière d'or attirée par le curseur */
+(function(){const c=document.getElementById('dust'),x=c.getContext('2d');let W,H,P=[],m={x:.7,y:.4,a:0};
+function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}
+rs();addEventListener('resize',rs);
+for(let i=0;i<110;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.0004+.00008,o:Math.random()*.6+.2,p:Math.random()*6});
+c.parentElement.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();m.x=(e.clientX-b.left)/b.width;m.y=(e.clientY-b.top)/b.height;m.a=1});
+let t=0;function f(){t++;x.clearRect(0,0,W,H);
+ const g=x.createRadialGradient(m.x*W,m.y*H,0,m.x*W,m.y*H,W*.18);g.addColorStop(0,'rgba(248,220,145,'+(.10+.06*m.a)+')');g.addColorStop(1,'rgba(248,220,145,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(const p of P){p.y-=p.v;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+  const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy);if(d<.25){p.x+=dx*.004;p.y+=dy*.004}
+  const tw=.5+.5*Math.sin(t*.02+p.p);x.beginPath();x.arc(p.x*W,p.y*H,p.r*devicePixelRatio,0,7);x.fillStyle='rgba(248,220,145,'+(p.o*tw*(d<.25?1.6:1))+')';x.fill()}
+ requestAnimationFrame(f)}f()})();
+
+/* constat : mots qui s'envolent */
+(function(){const d=document.getElementById('drift');
+const ws=['notifications','plus tard','demain','scroller','encore une vidéo','je verrai','pas aujourd\'hui','un dernier message','lundi, promis','après','bientôt','j\'y pense'];
+ws.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w;const a=i/ws.length*6.283;
+ s.style.left=(8+Math.random()*78)+'%';s.style.top=(6+Math.random()*84)+'%';s.style.fontSize=(.95+Math.random()*1.3)+'rem';
+ s.style.setProperty('--x',(Math.cos(a)*420)+'px');s.style.setProperty('--y',(Math.sin(a)*300-120)+'px');d.appendChild(s)});
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>d.classList.add('go'),1400);o.disconnect()}}),{threshold:.4}).observe(d)})();
+
+/* story sticky */
+(function(){const st=[...document.querySelectorAll('.step')],im=[...document.querySelectorAll('#sphone img')];
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;st.forEach(s=>s.classList.toggle('on',s===e.target));im.forEach((m,k)=>m.classList.toggle('on',k===i))}}),{rootMargin:'-45% 0px -45% 0px'});
+st.forEach(s=>o.observe(s))})();
+
+/* à la carte */
+(function(){const dial=document.getElementById('dial'),R=[...document.querySelectorAll('.rule')],lvl=document.getElementById('lvl'),note=document.getElementById('dnote'),card=document.getElementById('pcard');
+const T=[
+ {n:'Souple',q:['Quand vous voulez, dans la journée','Facultative','Aucun : votre rythme prime','Aucun, vous gardez la main'],note:'Ling vous fait confiance. Vous marquez, il compte pour vous.',on:[1,0,0,0]},
+ {n:'Équilibré',q:['Un créneau conseillé','Une photo, quand c\'est utile','Signalé, sans reproche','Un rappel doux'],note:'Un cadre léger, juste assez pour ne pas décrocher.',on:[1,1,0,1]},
+ {n:'Rigoureux',q:['À l\'heure précise, ni avant ni après','Obligatoire, avec date et heure','Consigné, minute par minute','Rappel puis relance'],note:'Ling exige. L\'écart est mesuré, rien n\'est laissé au hasard.',on:[1,1,1,1]}];
+function up(){const v=+dial.value;dial.style.setProperty('--p',v+'%');card.style.setProperty('--p',Math.max(8,v)+'%');card.querySelector('.meter').style.setProperty('--p',Math.max(8,v)+'%');
+ const k=v<34?0:v<68?1:2,t=T[k];lvl.textContent=t.n;note.textContent=t.note;
+ R.forEach((r,i)=>{const s=r.querySelector('span');if(s.textContent!==t.q[i]){s.style.opacity=0;setTimeout(()=>{s.textContent=t.q[i];s.style.opacity=1},160)}r.classList.toggle('off',!t.on[i])});}
+dial.addEventListener('input',up);up()})();
+
+/* outils */
+(function(){const T=[['01','Exécution','Faire, à l\'heure, avec preuve.'],['02','V Simple','Une valeur, sa trajectoire.'],['03','Comptage','Chaque geste compte.'],['04','Chrono','Le temps qui travaille pour vous.'],['05','Nb Chrono','Compter et chronométrer, ensemble.'],['06','Check List','Cocher sans rien oublier.'],['07','Calcul List','Une liste qui fait les comptes.'],['08','Nb list','Des lignes qui s\'additionnent.'],['09','Calcul Pointage','Pointer, valider, contrôler.'],['10','TAF','Votre todo, enfin tenue.','star'],['11','Tracking Time','Début, fin, durée exacte.'],['12','Program','Un plan, jour après jour.']];
+const mk=a=>a.map(t=>`<div class="tool ${t[3]||''}"><div class="k">${t[0]}</div><b>${t[1]}</b><span>${t[2]}</span></div>`).join('');
+const a=T.slice(0,6),b=T.slice(6);document.getElementById('rail1').innerHTML=mk(a)+mk(a)+mk(a)+mk(a);document.getElementById('rail2').innerHTML=mk(b)+mk(b)+mk(b)+mk(b)})();
+
+/* démo animée */
+(function(){const arc=document.getElementById('arc'),dv=document.getElementById('dv'),dp=document.getElementById('dp'),st=document.getElementById('dst'),gp=document.getElementById('dgap'),tap=document.getElementById('tap'),cap=document.getElementById('cap'),dots=[...document.querySelectorAll('#dots i')];
+const S=[
+ {v:0,s:'Au départ',g:'—',late:0,h:'Vous commencez.',p:'Un objectif, une échéance. Ling prend le relais.'},
+ {v:120,s:'En avance',g:'+30',late:0,h:'Un geste suffit.',p:'Vous touchez, Ling compte, calcule et vous dit où vous en êtes.'},
+ {v:150,s:'Dans le rythme',g:'0',late:0,h:'Le rythme se lit tout seul.',p:'Ni leçon, ni reproche : seulement l\'écart, et ce qu\'il faut pour le tenir.'},
+ {v:210,s:'Objectif en vue',g:'+60',late:0,h:'Et la journée est tenue.',p:'Le soir, Ling fait le bilan avec vous. Honnête, bref, utile.'}];
+let i=0;function show(k){const s=S[k],tg=300;tap.classList.add('p');setTimeout(()=>tap.classList.remove('p'),180);
+ arc.style.strokeDashoffset=326.7*(1-s.v/tg);const from=+dv.textContent||0,t0=performance.now();(function a(t){const q=Math.min(1,(t-t0)/800);dv.textContent=Math.round(from+(s.v-from)*q);if(q<1)requestAnimationFrame(a)})(t0);
+ dp.textContent=s.v+' / '+tg;st.textContent=s.s;gp.textContent=s.g;
+ cap.style.opacity=0;setTimeout(()=>{cap.querySelector('h3').textContent=s.h;cap.querySelector('p').textContent=s.p;cap.style.opacity=1},250);cap.style.transition='opacity .35s';
+ dots.forEach((d,j)=>{d.classList.remove('on');void d.offsetWidth;if(j===k)d.classList.add('on')})}
+document.getElementById('dots').style.setProperty('--dur','3.4s');
+let run=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!run){run=true;show(0);setInterval(()=>{i=(i+1)%S.length;show(i)},3400)}}),{threshold:.35}).observe(document.getElementById('demo'))})();
+
+/* personnages dessinés */
+function avatar(o){const{skin,hair,cloth,style,bg}=o;let h='';
+ const head=`<ellipse cx="100" cy="86" rx="27" ry="31" fill="${skin}"/>`;
+ const shade=`<ellipse cx="100" cy="86" rx="27" ry="31" fill="url(#sh)" opacity=".18"/>`;
+ if(style==='afro')h=`<g fill="${hair}"><circle cx="100" cy="62" r="42"/><circle cx="68" cy="80" r="16"/><circle cx="132" cy="80" r="16"/></g>${head}<path d="M74 70 Q100 46 126 70 Q126 58 100 52 Q74 58 74 70Z" fill="${hair}"/>`;
+ else if(style==='short')h=`${head}<path d="M72 80 Q70 50 100 48 Q130 50 128 80 Q118 62 100 62 Q82 62 72 80Z" fill="${hair}"/>`;
+ else if(style==='locs')h=`<g fill="${hair}"><rect x="66" y="56" width="10" height="70" rx="5"/><rect x="80" y="48" width="9" height="76" rx="4"/><rect x="124" y="56" width="10" height="70" rx="5"/><rect x="111" y="48" width="9" height="76" rx="4"/></g>${head}<path d="M70 80 Q68 44 100 42 Q132 44 130 80 Q118 58 100 58 Q82 58 70 80Z" fill="${hair}"/>`;
+ else if(style==='bun')h=`<circle cx="100" cy="38" r="15" fill="${hair}"/>${head}<path d="M72 84 Q70 48 100 48 Q130 48 128 84 Q120 62 100 62 Q80 62 72 84Z" fill="${hair}"/>`;
+ else if(style==='wrap')h=`${head}<path d="M70 78 Q72 34 100 34 Q128 34 130 78 Q116 58 100 60 Q84 58 70 78Z" fill="#EDBB5A"/><path d="M76 60 Q100 44 124 60" stroke="#C98A1B" stroke-width="3" fill="none"/><path d="M120 42 Q142 36 140 58 Q130 52 120 54Z" fill="#F8DC91"/>`;
+ else h=`${head}<path d="M72 76 Q74 48 100 48 Q126 48 128 76 Q116 60 100 62 Q84 60 72 76Z" fill="${hair}"/><path d="M72 76 Q66 100 76 112 L76 82Z" fill="${hair}"/><path d="M128 76 Q134 100 124 112 L124 82Z" fill="${hair}"/>`;
+ return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient><radialGradient id="bg${bg}" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="${['#2a4a96','#8a5a14','#1b6a56','#6a2a5a','#2a3d6e','#b4761a'][bg%6]}"/><stop offset="1" stop-color="#050E20"/></radialGradient></defs><rect width="200" height="200" fill="url(#bg${bg})"/><circle cx="100" cy="190" r="100" fill="rgba(248,220,145,.08)"/><path d="M30 200 Q36 142 100 138 Q164 142 170 200Z" fill="${cloth}"/><path d="M84 138 L100 160 L116 138Z" fill="${skin}"/><rect x="88" y="112" width="24" height="30" rx="10" fill="${skin}"/>${h}${shade}<path d="M30 200 Q36 142 100 138 Q164 142 170 200" fill="none" stroke="#F8DC91" stroke-opacity=".55" stroke-width="2"/></svg>`}
+const P=[{skin:'#8D5524',hair:'#1a1210',cloth:'#12285a',style:'afro',bg:0},{skin:'#5C3A21',hair:'#0e0a08',cloth:'#9A6F08',style:'short',bg:1},{skin:'#C68642',hair:'#2b1a10',cloth:'#1b6a56',style:'long',bg:2},{skin:'#3B2417',hair:'#0b0706',cloth:'#6a2a5a',style:'locs',bg:3},{skin:'#E0AC69',hair:'#3a2616',cloth:'#2a3d6e',style:'bun',bg:4},{skin:'#7a4a2a',hair:'#EDBB5A',cloth:'#b4761a',style:'wrap',bg:5}];
+document.getElementById('faces').innerHTML=P.map(avatar).join('');
+['av1','av2','av3'].forEach((id,k)=>document.getElementById(id).innerHTML=avatar(P[[2,1,5][k]]));
+
+/* horloge de présence */
+(function(){const c=document.getElementById('clock'),t0=Date.now();setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)})();
+</script>
+</body>
+</html>
