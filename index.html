@@ -230,7 +230,7 @@ footer small{display:block;margin-top:2.4rem;color:#6f81ad;font-size:.75rem;grid
       <div class="tag eyebrow"><i></i>Une application bnk+</div>
       <h1 id="h1"></h1>
       <p class="sub lead">Ling vous remet dans la course. Pour de bon.</p>
-      <div class="cta"><a class="btn" data-cta href="#fin">Entrer dans la lumière →</a><a class="btn ghost" href="#story">Voir comment</a></div>
+      <div class="cta"><a class="btn" id="cta-hero" data-cta href="https://ling-reussir-tout-simplement.vercel.app/">Découvrir Gratuitement →</a><a class="btn ghost" href="#story">Voir comment</a></div>
     </div>
     <div class="road" aria-hidden="true">
       <svg viewBox="0 0 400 520">
@@ -429,9 +429,9 @@ footer small{display:block;margin-top:2.4rem;color:#6f81ad;font-size:.75rem;grid
 
 <script>
 /* ==== RÉGLAGE : adresse d'inscription à l'application Ling ==== */
-const APP_URL = '#';   // ← remplacer par l'adresse de l'app (ex. https://votre-app.vercel.app)
+const APP_URL = 'https://ling-reussir-tout-simplement.vercel.app/';   // adresse de l'application Ling
 document.querySelectorAll('[data-cta]').forEach(a=>{ if(a.id==='cta-main'||a.closest('nav')){ a.addEventListener('click',e=>{ if(APP_URL!=='#'){e.preventDefault();location.href=APP_URL} }) } });
-if(APP_URL!=='#') document.getElementById('cta-main').href=APP_URL;
+if(APP_URL!=='#'){ ['cta-main','cta-hero'].forEach((id)=>{ const el=document.getElementById(id); if(el) el.href=APP_URL; }); document.querySelectorAll('nav [data-cta]').forEach((el)=>{ el.href=APP_URL; }); }
 
 /* nav */
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
